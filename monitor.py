@@ -1,4 +1,5 @@
 import psutil
+import platform
 
 #CPU
  
@@ -42,9 +43,15 @@ print(f"Pourcentage de RAM utilisée : {memory.percent}%")
 
 # Info systeme
 
-# NamNome
+# Nom pc
 info = psutil.Process ()
 print(info.username())
+
+#OS
+print(f"Votre distribution est : {platform.freedesktop_os_release()["NAME"]}")
+print(f"Vous êtes sur la version : {platform.freedesktop_os_release()["VERSION"]}")
+
+
 
 # Demarrage 
 import time
@@ -63,7 +70,27 @@ print('users logged in:', len(psutil.users()))
 
 # IP
 ip = psutil.net_if_addrs()
-print(f"Votre adresse ip : {ip}")
+print(f"Votre adresse ip : {ip["wlp2s0"][0].address}")
+
+
+
+
+# Info sur le processus 
+p = psutil.Process()
+
+
+for p in psutil.process_iter(["name", "cpu_percent", "memory_percent"]):
+    print(p.info)
+
+
+
+
+
+
+
+
+
+
 
 
 
