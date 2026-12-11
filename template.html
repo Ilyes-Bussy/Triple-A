@@ -6,40 +6,47 @@
   <link rel="stylesheet" href="template.css">
 </head>
 <body>
-  <div class="container">
+  <header>
+    <div class="container">
     <h1>Monitor Système : {{NOM_PC}}</h1>
-
+  </header>
+  <main>  
     <div class="card">
-      <h2>CPU</h2>
-      <p>Utilisation : <strong>{{CPU_USAGE}}</strong></p>
-      <p>Cœurs : <strong>{{CPU_CORE}}</strong></p>
-      <p>Fréquence : <strong>{{CPU_FREQ}}</strong></p>
-    </div>
+        <h2>CPU</h2>
+        <p>Utilisation : <strong>{{CPU_USAGE}}</strong></p>
+        <p>Cœurs : <strong>{{CPU_CORE}}</strong></p>
+        <p>Fréquence : <strong>{{CPU_FREQ}}</strong></p>
+      </div>
 
-    <div class="card">
-      <h2>RAM</h2>
-      <p>Utilisation : <strong>{{RAM_PERCENT}}</strong> ({{RAM_USED}} / {{RAM_TOTAL}})</p>
-    </div>
+      <div class="card">
+        <h2>RAM</h2>
+        <p>Utilisation : <strong>{{RAM_PERCENT}}</strong> ({{RAM_USED}} / {{RAM_TOTAL}})</p>
+      </div>
 
-    <div class="card">
-      <h2>Système</h2>
-      <p>OS : <strong>{{OS_NAME}} {{OS_VERSION}}</strong></p>
-      <p>Démarrage : <strong>{{BOOT}}</strong></p>
-      <p>Uptime : <strong>{{UPTIME}}</strong></p>
-      <p>Utilisateurs connectés : <strong>{{USERS}}</strong></p>
-      <p>Adresse IP : <strong>{{IP}}</strong></p>
-    </div>
+      <div class="card">
+        <h2>Système</h2>
+        <p>OS : <strong>{{OS_NAME}} {{OS_VERSION}}</strong></p>
+        <p>Démarrage : <strong>{{BOOT}}</strong></p>
+        <p>Uptime : <strong>{{UPTIME}}</strong></p>
+        <p>Utilisateurs connectés : <strong>{{USERS}}</strong></p>
+        <p>Adresse IP : <strong>{{IP}}</strong></p>
+      </div>
 
-    <div class="card">
-      <h2>Top 3 Processus (CPU + RAM)</h2>
-      <ul>{{TOP3}}</ul>
-    </div>
+      <div class="card">
+        <h2>Top 3 Processus (CPU + RAM)</h2>
+        <ul>{{TOP3}}</ul>
+      </div>
 
-    <div class="card">
-      <h2>Analyse du dossier : {{DOSSIER}}</h2>
-      <ul>{{FICHIERS}}</ul>
-      <p><strong>Total : {{TOTAL_FICHIERS}} fichier(s)</strong></p>
+      <div class="card">
+        <h2>Analyse du dossier : {{DOSSIER}}</h2>
+        <ul>{{FICHIERS}}</ul>
+        <p><strong>Total : {{TOTAL_FICHIERS}} fichier(s)</strong></p>
+      </div>
     </div>
-  </div>
+  </main> 
+  <footer>
+
+  </footer>
 </body>
 </html>
+

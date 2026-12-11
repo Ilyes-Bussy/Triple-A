@@ -6,6 +6,13 @@ body {
   padding: 20px;
 }
 
+body{
+  
+  max-width: 750px;
+  margin: auto;
+}
+
+
 .container {
   max-width: 750px;
   margin: auto;
@@ -39,3 +46,4 @@ ul {
 li {
   margin-bottom: 5px;
 }
+
