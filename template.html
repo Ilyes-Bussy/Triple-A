@@ -1,123 +1,45 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Actualisation automatique toutes les 30 secondes (bonus du sujet) -->
-    <meta http-equiv="refresh" content="30">
-    <title>Challenge Triple A - Dashboard de monitoring</title>
-    <link rel="stylesheet" href="template.css">
+  <meta charset="UTF-8">
+  <title>Monitor - {{NOM_PC}}</title>
+  <link rel="stylesheet" href="template.css">
 </head>
 <body>
+  <div class="container">
+    <h1>Monitor Système : {{NOM_PC}}</h1>
 
-    <header>
-        <div class="header-container">
-            <h1>Dashboard de monitoring — Challenge Triple A</h1>
-            <p class="timestamp">Généré le : <span>{{ generation_timestamp }}</span></p>
-        </div>
-    </header>
+    <div class="card">
+      <h2>CPU</h2>
+      <p>Utilisation : <strong>{{CPU_USAGE}}</strong></p>
+      <p>Cœurs : <strong>{{CPU_CORE}}</strong></p>
+      <p>Fréquence : <strong>{{CPU_FREQ}}</strong></p>
+    </div>
 
-    <main class="dashboard-grid">
+    <div class="card">
+      <h2>RAM</h2>
+      <p>Utilisation : <strong>{{RAM_PERCENT}}</strong> ({{RAM_USED}} / {{RAM_TOTAL}})</p>
+    </div>
 
-        <!-- Section 1 : Informations système -->
-        <section class="card" id="system-section">
-            <h2>Informations système</h2>
-            <ul class="info-list">
-                <li><span class="label">Nom de la machine :</span> <span class="value">{{ hostname }}</span></li>
-                <li><span class="label">Système d'exploitation :</span> <span class="value">{{ os_info }}</span></li>
-                <li><span class="label">Heure de démarrage :</span> <span class="value">{{ boot_time }}</span></li>
-                <li><span class="label">Temps de fonctionnement (uptime) :</span> <span class="value">{{ uptime }}</span></li>
-                <li><span class="label">Utilisateurs connectés :</span> <span class="value">{{ active_users }}</span></li>
-                <li><span class="label">Charge moyenne (1 min / 5 min / 15 min) :</span> <span class="value">{{ load_average }}</span></li>
-            </ul>
-        </section>
+    <div class="card">
+      <h2>Système</h2>
+      <p>OS : <strong>{{OS_NAME}} {{OS_VERSION}}</strong></p>
+      <p>Démarrage : <strong>{{BOOT}}</strong></p>
+      <p>Uptime : <strong>{{UPTIME}}</strong></p>
+      <p>Utilisateurs connectés : <strong>{{USERS}}</strong></p>
+      <p>Adresse IP : <strong>{{IP}}</strong></p>
+    </div>
 
-        <!-- Section 2 : Processeur (CPU) -->
-        <section class="card" id="cpu-section">
-            <h2>Processeur (CPU)</h2>
-            <div class="cpu-overview">
-                <div class="cpu-specs">
-                    <p><strong>Nombre de cœurs :</strong> {{ cpu_cores }} ({{ cpu_threads }} threads)</p>
-                    <p><strong>Fréquence actuelle :</strong> {{ cpu_frequency }} MHz</p>
-                </div>
+    <div class="card">
+      <h2>Top 3 Processus (CPU + RAM)</h2>
+      <ul>{{TOP3}}</ul>
+    </div>
 
-                <!-- Jauge circulaire avec code couleur dynamique -->
-                <div class="gauge-wrapper">
-                    <div class="gauge {{ cpu_status_class }}" style="--percentage: {{ cpu_usage_percent }}%;">
-                        <div class="gauge-inner">
-                            <span class="gauge-value">{{ cpu_usage_percent }}%</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="cores-detail">
-                <h3>Utilisation par cœur / thread</h3>
-                <div class="cores-grid">
-                    {{ cpu_per_core_html }}
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 3 : Mémoire vive (RAM) -->
-        <section class="card" id="memory-section">
-            <h2>Mémoire vive (RAM)</h2>
-            <div class="memory-header">
-                <p><strong>RAM utilisée :</strong> {{ ram_used_gb }} GB / {{ ram_total_gb }} GB</p>
-                <span class="status-badge {{ ram_status_class }}">{{ ram_usage_percent }}%</span>
-            </div>
-            <div class="progress-bar-container">
-                <div class="progress-bar-fill {{ ram_status_class }}" style="width: {{ ram_usage_percent }}%;"></div>
-            </div>
-        </section>
-
-        <!-- Section 4 : Réseau -->
-        <section class="card" id="network-section">
-            <h2>Réseau</h2>
-            <div class="network-display">
-                <span class="label">Adresse IP principale :</span>
-                <span class="ip-value">{{ main_ip_address }}</span>
-            </div>
-        </section>
-
-        <!-- Section 5 : Top 3 des processus -->
-        <section class="card full-width" id="process-section">
-            <h2>Top 3 des processus les plus gourmands</h2>
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col">Rang</th>
-                            <th scope="col">Nom du processus</th>
-                            <th scope="col">PID</th>
-                            <th scope="col">CPU (%)</th>
-                            <th scope="col">RAM (%)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {{ top_processes_rows }}
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- Section 6 : Analyse des fichiers -->
-        <section class="card full-width" id="files-section">
-            <h2>Analyse des fichiers</h2>
-            <p class="folder-info">
-                Dossier analysé : <code>{{ analyzed_directory }}</code>
-                — Total analysé : <strong>{{ total_files_count }}</strong> fichiers
-            </p>
-            <div class="files-grid">
-                {{ files_stats_cards }}
-            </div>
-        </section>
-
-    </main>
-
-    <footer>
-        <p>Généré automatiquement par <code>monitor.py</code> | La Plateforme — Challenge Triple A</p>
-    </footer>
-
+    <div class="card">
+      <h2>Analyse du dossier : {{DOSSIER}}</h2>
+      <ul>{{FICHIERS}}</ul>
+      <p><strong>Total : {{TOTAL_FICHIERS}} fichier(s)</strong></p>
+    </div>
+  </div>
 </body>
 </html>

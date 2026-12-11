@@ -76,7 +76,8 @@ for p in procs:
     print(f"{p['name']:<30} {p['cpu_percent']:>6} {p['memory_percent'] or 0:>6.2f}")
 
 print("\nTop 3 (CPU + RAM) :")
-for p in sorted(procs, key=lambda p: (p["cpu_percent"] or 0) + (p["memory_percent"] or 0), reverse=True)[:3]:
+top3 = sorted(procs, key=lambda p: (p["cpu_percent"] or 0) + (p["memory_percent"] or 0), reverse=True)[:3]
+for p in top3:
     print(f"{p['name']:<30} {p['cpu_percent']:>6} {p['memory_percent'] or 0:>6.2f}")
 
 
@@ -107,3 +108,39 @@ for extension, nombre in compteurs.items():
     print(f"{extension} : {nombre} fichier(s) ({pourcentage:.1f} %)")
 
 print(f"Total : {total} fichier(s)")
+
+
+# --- Ajout minimal pour le site HTML ---
+with open("template.html", "r", encoding="utf-8") as f:
+    html = f.read()
+
+top3_html = "".join(
+    f"<li>{p['name']} — CPU: {p['cpu_percent']}% | RAM: {p['memory_percent'] or 0:.2f}%</li>"
+    for p in top3
+)
+
+fichiers_html = "".join(
+    f"<li>{ext} : {nb} fichier(s) ({(nb / total * 100) if total > 0 else 0:.1f} %)</li>"
+    for ext, nb in compteurs.items()
+)
+
+html = html.replace("{{CPU_USAGE}}", f"{cpu_usage}%")
+html = html.replace("{{CPU_CORE}}", str(cpu_core))
+html = html.replace("{{CPU_FREQ}}", f"{cpu_frequence.current:.0f} MHz / max {cpu_frequence.max:.0f} MHz")
+html = html.replace("{{RAM_TOTAL}}", human(memory.total))
+html = html.replace("{{RAM_USED}}", human(memory.used))
+html = html.replace("{{RAM_PERCENT}}", f"{memory.percent}%")
+html = html.replace("{{NOM_PC}}", info)
+html = html.replace("{{OS_NAME}}", platform.freedesktop_os_release()['NAME'])
+html = html.replace("{{OS_VERSION}}", platform.freedesktop_os_release()['VERSION'])
+html = html.replace("{{BOOT}}", datetime.fromtimestamp(boot).isoformat(' ', 'seconds'))
+html = html.replace("{{UPTIME}}", f"{hours} h {rest // 60} min")
+html = html.replace("{{USERS}}", str(len(psutil.users())))
+html = html.replace("{{IP}}", ip['ens33'][0].address)
+html = html.replace("{{TOP3}}", top3_html)
+html = html.replace("{{DOSSIER}}", dossier)
+html = html.replace("{{FICHIERS}}", fichiers_html)
+html = html.replace("{{TOTAL_FICHIERS}}", str(total))
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html)
